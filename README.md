@@ -1,35 +1,33 @@
-# KPI 2026 GitHub Pages App Template
+# Генератор безпечних паролів (Password Generator)
 
-Starter repository for small coursework web applications that are implemented from existing markdown requirements and deployed to GitHub Pages.
+Цей проєкт є статичним вебзастосунком для генерації безпечних паролів. Усі обчислення виконуються локально у браузері користувача. Застосунок відповідає вимогам з файлу `requirements/my_app_requirements.md`.
 
-## Intended use
+## Особливості
+- Генерація паролів (від 4 до 64 символів).
+- Налаштування великих/малих літер, цифр, спецсимволів.
+- Виключення подібних символів.
+- Візуальний індикатор надійності (Strength Meter).
+- Історія сесії в пам'яті (до 5 останніх паролів, без збереження в БД).
+- Збереження налаштувань (але не паролів) в `localStorage`.
+- Маскування пароля від сторонніх очей.
 
-Use this repository as a template for:
-- the teacher's demo application;
-- student repositories created after requirements are already written;
-- small GitHub Pages projects that must stay within static hosting constraints.
+## Архітектурні рішення (SDR)
+Дивіться деталі у папці `docs/sdr/`:
+- `0001-stack-choice.md` — використання Plain HTML, CSS, Vanilla JS.
+- `0002-client-storage-choice.md` — збереження налаштувань у `localStorage`, історія паролів в пам'яті (in-memory).
+- `0003-routing-state-and-data-model.md` — структура односторінкового застосунку.
 
-## Suggested workflow
+## Як запустити локально
+Оскільки застосунок повністю статичний, для запуску не потрібні сервери або процес збірки:
+1. Клонуйте репозиторій або відкрийте папку проєкту.
+2. Відкрийте файл `index.html` у будь-якому сучасному браузері.
+3. Або використовуйте локальний сервер, наприклад `python -m http.server` або Live Server у VS Code.
 
-1. Create a new repository from this template.
-2. Add the project requirements as markdown under `requirements/`.
-3. Invoke the `requirements-to-github-pages` skill inside the new repository.
-4. Let the skill:
-   - assess feasibility;
-   - choose the simplest viable stack;
-   - document SDRs;
-   - implement the app;
-   - add demo data and reset flow;
-   - update deployment files.
+## Розгортання (GitHub Pages)
+Цей репозиторій налаштований для автоматичного розгортання на GitHub Pages за допомогою GitHub Actions (`.github/workflows/pages.yml`).
 
-## Initial repository structure
-
-- `requirements/` - place the markdown requirements here
-- `docs/sdr/` - software decision records
-- `data/` - seed and demo data if needed
-- `.github/workflows/` - GitHub Pages deployment workflow
-
-## Notes
-
-This repository is intentionally minimal. It is not a finished application.
-It is a clean starting point for projects that will be generated from existing requirements.
+Щоб увімкнути розгортання:
+1. Запуште зміни в гілку `main`.
+2. Перейдіть до налаштувань вашого репозиторію на GitHub (Settings -> Pages).
+3. Переконайтеся, що джерелом є "GitHub Actions" (зазвичай автоматично встановлюється завдяки workflow).
+4. Опублікований сайт буде доступний за URL вашого GitHub Pages.
